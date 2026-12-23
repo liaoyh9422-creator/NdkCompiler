@@ -1,20 +1,5 @@
 pluginManagement {
     repositories {
-        maven {
-            setUrl("https://maven.aliyun.com/repository/public")
-        }
-        maven {
-            setUrl("https://maven.aliyun.com/repository/google")
-        }
-        maven {
-            setUrl("https://maven.aliyun.com/repository/jcenter")
-        }
-        maven {
-            setUrl("https://maven.aliyun.com/nexus/content/repositories/releases")
-        }
-        maven {
-            setUrl("https://jitpack.io")
-        }
         google {
             content {
                 includeGroupByRegex("com\\.android.*")
@@ -24,28 +9,23 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
+        // 国内镜像作为回退
+        maven { setUrl("https://maven.aliyun.com/repository/public") }
+        maven { setUrl("https://maven.aliyun.com/repository/google") }
+        maven { setUrl("https://maven.aliyun.com/repository/gradle-plugin") }
+        maven { setUrl("https://jitpack.io") }
     }
 }
 
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        maven {
-            setUrl("https://maven.aliyun.com/repository/public")
-        }
-        maven {
-            setUrl("https://maven.aliyun.com/repository/google")
-        }
-        maven {
-            setUrl("https://maven.aliyun.com/repository/jcenter")
-        }
-        maven {
-            setUrl("https://maven.aliyun.com/nexus/content/repositories/releases")
-        }
-
         google()
         mavenCentral()
-        maven { url = uri("https://jitpack.io") }
+        // 国内镜像作为回退
+        maven { setUrl("https://maven.aliyun.com/repository/public") }
+        maven { setUrl("https://maven.aliyun.com/repository/google") }
+        maven { setUrl("https://jitpack.io") }
     }
 }
 

@@ -1,9 +1,25 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.serialization)
 }
+
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+if (keystorePropertiesFile.isFile) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+}
+
+fun signingValue(envName: String, propName: String): String? =
+    System.getenv(envName)?.trim()?.takeIf { it.isNotEmpty() }
+        ?: keystoreProperties.getProperty(propName)?.trim()?.takeIf { it.isNotEmpty() }
+
+val releaseStoreFile = signingValue("RELEASE_STORE_FILE", "storeFile")
+    ?.let { rootProject.file(it) }
+    ?.takeIf { it.isFile }
 
 android {
     namespace = "com.ndk.compiler"
@@ -26,9 +42,25 @@ android {
         }
     }
 
-    buildTypes {        
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = releaseStoreFile
+                storePassword = signingValue("RELEASE_STORE_PASSWORD", "storePassword")
+                keyAlias = signingValue("RELEASE_KEY_ALIAS", "keyAlias")
+                keyPassword = signingValue("RELEASE_KEY_PASSWORD", "keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            // 有正式发布密钥时使用 release 签名；本地未配置时回退 debug 签名。
+            signingConfig = if (releaseStoreFile != null) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
             // 不启用 R8：收缩 + 混淆 + 优化，减小 APK 体积
             isMinifyEnabled = false
             proguardFiles(
@@ -60,7 +92,7 @@ android {
             excludes += "META-INF/services/javax.tools.JavaCompiler"
         }
     }
-    
+
     lint {
         checkReleaseBuilds = false
         abortOnError = false
@@ -84,7 +116,6 @@ dependencies {
 
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.documentfile)
-
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.coroutines.core)

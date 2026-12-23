@@ -9,6 +9,7 @@ captures/
 
 # Local machine configuration
 local.properties
+keystore.properties
 .idea/
 *.iml
 

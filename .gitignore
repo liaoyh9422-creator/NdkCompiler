@@ -1,0 +1,29 @@
+# Gradle / Kotlin / Android build outputs
+.gradle/
+.kotlin/
+/build/
+/*/build/
+.cxx/
+.externalNativeBuild/
+captures/
+
+# Local machine configuration
+local.properties
+.idea/
+*.iml
+
+# Generated / packaged artifacts
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.keystore
+*.jks
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

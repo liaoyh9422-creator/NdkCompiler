@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 代码括号左 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,34 L30,34 L30,74 L38,74 L38,70 L34,70 L34,38 L38,38 Z" />
+
+    <!-- 代码括号右 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M70,34 L78,34 L78,74 L70,74 L70,70 L74,70 L74,38 L70,38 Z" />
+
+    <!-- 中心齿轮简化版 - 圆环 -->
+    <path
+        android:fillColor="#8AB4F8"
+        android:pathData="M54,40 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0" />
+    <path
+        android:fillColor="#1A5FAB"
+        android:pathData="M54,40 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+
+    <!-- 底部 .so 文字背景 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,58 L68,58 L68,68 L40,68 Z" />
+    <path
+        android:fillColor="#1A5FAB"
+        android:pathData="M44,61 L48,61 L48,65 L44,65 Z M50,61 L54,61 L54,65 L50,65 Z M56,61 L60,61 L60,65 L56,65 Z" />
+
+</vector>

@@ -1,9 +1,11 @@
 # Release 签名说明
 
-发布版 APK 使用独立 RSA 4096 位密钥签名（非 debug 密钥）。
+发布版 APK 使用独立 RSA 4096 位密钥签名（非 debug 密钥）。签名材料已随仓库提交，GitHub Actions 直接使用同一套签名配置构建，保证后续版本签名一致。
 
 | 项目 | 值 |
 | --- | --- |
+| Keystore 文件 | [`signing/ndkcompiler-release.jks`](ndkcompiler-release.jks) |
+| 签名配置 | [`keystore.properties`](../keystore.properties) |
 | Keystore 类型 | PKCS12 |
 | Key alias | `ndkcompiler` |
 | 有效期 | 10000 天 |
@@ -12,22 +14,16 @@
 
 ## GitHub Actions
 
-`.github/workflows/release.yml` 在推送 `v*` 标签或手动触发时构建签名 APK 并发布 GitHub Release。
-需要在仓库 Secrets 中配置：
-
-- `RELEASE_KEYSTORE_BASE64`：`release.jks` 的 Base64 内容
-- `RELEASE_STORE_PASSWORD`：keystore 密码
-- `RELEASE_KEY_ALIAS`：`ndkcompiler`
-- `RELEASE_KEY_PASSWORD`：key 密码
+`.github/workflows/release.yml` 在推送 `v*` 标签或手动触发时，直接读取仓库内的 `keystore.properties` 与
+`signing/ndkcompiler-release.jks` 构建签名 APK，用 `apksigner` 验签后创建 GitHub Release。
 
 ## 本地构建
 
-复制 `keystore.properties.example` 为 `keystore.properties`（已加入 `.gitignore`），填入
-keystore 绝对路径和密码；或设置同名环境变量 `RELEASE_STORE_FILE`、`RELEASE_STORE_PASSWORD`、
-`RELEASE_KEY_ALIAS`、`RELEASE_KEY_PASSWORD`。然后执行：
+直接执行即可使用仓库内签名配置：
 
 ```bash
 ./gradlew assembleRelease
 ```
 
-未配置正式签名时会回退到 debug 签名，仅用于本地调试。
+也可以通过环境变量覆盖：`RELEASE_STORE_FILE`、`RELEASE_STORE_PASSWORD`、`RELEASE_KEY_ALIAS`、`RELEASE_KEY_PASSWORD`。
+未配置正式签名时会回退到 debug 签名。

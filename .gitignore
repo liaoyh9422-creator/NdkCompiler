@@ -9,7 +9,6 @@ captures/
 
 # Local machine configuration
 local.properties
-keystore.properties
 .idea/
 *.iml
 
@@ -23,6 +22,7 @@ keystore.properties
 !gradle/wrapper/gradle-wrapper.jar
 *.keystore
 *.jks
+!signing/ndkcompiler-release.jks
 
 # Logs and OS files
 *.log

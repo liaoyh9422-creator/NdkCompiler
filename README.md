@@ -54,7 +54,7 @@ app/src/main/java/com/ndk/compiler/
 
 ```bash
 ./gradlew assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
-./gradlew assembleRelease   # 正式签名需配置 keystore（见 signing/README.md）
+./gradlew assembleRelease   # 使用仓库内正式签名（见 signing/README.md）
 ```
 
 发布：推送 `v*` 标签或手动触发 GitHub Actions 的 `Release` 工作流，会自动构建签名 APK
